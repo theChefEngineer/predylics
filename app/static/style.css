@@ -1,0 +1,325 @@
+:root {
+  --ink: #162f2b;
+  --muted: #596e70;
+  --line: #dce5e4;
+  --green: #096655;
+  --mint: #d5f4e3;
+  --paper: #f4f6f3;
+  font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+* { box-sizing: border-box }
+body, h1, h2, p, ul { margin: 0 }
+[hidden], .icons { display: none !important }
+svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+button, input { font: inherit; color: inherit; background: none; border: 0; padding: 0 }
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 9px;
+  min-height: 42px;
+  padding: 0 15px;
+  font-size: .9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover:enabled { color: var(--green); background: #e6f0ee }
+button:disabled { opacity: .58; cursor: default }
+button.primary { color: white; background: var(--green) }
+button.primary:hover:enabled { color: white; background: #06594d }
+:focus-visible { outline: 3px solid #1880ce; outline-offset: 3px }
+
+.wrap { width: min(1120px, 91%); margin-inline: auto }
+header { background: white; border-bottom: 1px solid var(--line) }
+.top { height: 66px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center }
+.brand, .mode, nav, .tools, .heading, .contact, .row, h2, #samples div, #message, #patients, li, .attachment {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.brand {
+  font: bold 1.55rem "Avenir Next", "Segoe UI", sans-serif;
+  letter-spacing: -.055em;
+  gap: 7px;
+}
+nav { align-self: stretch; gap: 26px }
+nav button {
+  height: 100%;
+  color: var(--muted);
+  border-radius: 0;
+  padding: 3px 4px 0;
+  border-bottom: 3px solid transparent;
+  font-size: .95rem;
+}
+nav button[aria-pressed=true] { border-color: var(--green); color: var(--green) }
+nav button:hover:enabled { background: none }
+.mode { justify-self: end; font-size: .85rem; color: var(--muted); font-weight: 500 }
+.heading { justify-content: space-between; margin-block: clamp(24px, 4.2vh, 52px) 25px }
+h1 { font-family: "Avenir Next", "Segoe UI", sans-serif; font-size: clamp(1.7rem, 3vw, 2.1rem); letter-spacing: -.045em; line-height: 1.15 }
+h2 { font-size: 1.08rem; line-height: 1.35; letter-spacing: -.018em }
+.tools { gap: 8px }
+#reset { color: var(--muted) }
+#play { min-width: 176px }
+#play svg { width: 15px }
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(315px, 1fr);
+  gap: clamp(25px, 3vw, 42px);
+  padding-bottom: 38px;
+}
+.conversation, .ticket {
+  background: white;
+  border: 1px solid var(--line);
+  box-shadow: 0 3px 7px #10382d06, 0 12px 30px #10382d05;
+}
+.conversation {
+  display: flex;
+  flex-direction: column;
+  height: clamp(585px, calc(100dvh - 206px), 780px);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.contact { padding: 16px 21px; gap: 13px }
+.contact p, #footnote, .note { color: var(--muted); font-size: .84rem; margin-top: 2px }
+.avatar {
+  border-radius: 50%;
+  background: #ffe4a0;
+  color: #714915;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.avatar svg { width: 25px; height: 25px }
+
+#log {
+  flex: 1;
+  overflow: auto;
+  background: #e9eee9 url(/static/pattern.svg);
+  border-block: 1px solid var(--line);
+  padding: 22px 26px;
+  scrollbar-color: #b6c8c0 transparent;
+  scrollbar-width: thin;
+}
+#log:focus-visible { outline-offset: -3px }
+.bubble {
+  background: white;
+  font-size: .97rem;
+  max-width: min(84%, 460px);
+  width: fit-content;
+  padding: 11px 15px;
+  border-radius: 3px 15px 15px;
+  margin-right: auto;
+  box-shadow: 0 1px 2px #163a3420;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.bubble + .bubble { margin-top: 15px }
+.bubble.mine { margin-left: auto; margin-right: 0; background: var(--mint); border-radius: 15px 3px 15px 15px }
+.bubble time { color: var(--muted); float: right; margin: .55em 0 -3px 13px; font-size: .71rem; line-height: 1.5 }
+.bubble::after { display: block; content: ""; clear: both }
+#error { background: #fff0ef; color: #8c2826; padding: 13px; font-size: .9rem }
+#composer, #samples { padding: 15px 18px 17px }
+#suggestions { display: flex; gap: 8px; overflow-x: auto; margin-bottom: 12px; padding: 4px; margin-inline: -4px }
+#suggestions:empty { display: none }
+#suggestions button {
+  min-height: 34px;
+  border-radius: 24px;
+  padding-inline: 13px;
+  font-size: .83rem;
+  white-space: nowrap;
+  font-weight: 500;
+  color: #036356;
+  border: 1px solid #bddcd5;
+}
+#text {
+  flex: 1;
+  min-width: 0;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  padding: 10px 17px;
+}
+#text::placeholder { color: #65797a }
+#message button { border-radius: 50%; width: 46px; height: 46px }
+#message svg { width: 21px; height: 21px; margin-left: 2px }
+
+aside { display: flex; flex-direction: column; gap: 26px }
+.ticket {
+  padding: 17px 22px 15px;
+  position: relative;
+  color: #23322f;
+  border-radius: 3px 3px 0 0;
+  border-top: 5px solid #ecb844;
+  border-bottom: none;
+  filter: drop-shadow(0 2px 1px #12362b0d);
+}
+.ticket::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 7px;
+  background: linear-gradient(135deg, white 50%, transparent 51%) left top/12px 7px repeat-x,
+              linear-gradient(225deg, white 50%, transparent 51%) left top/12px 7px repeat-x;
+}
+.supplier, .record { display: flex; align-items: center; gap: 6px; margin-bottom: 12px }
+.supplier {
+  font: 900 italic 1.21rem/.95 "Avenir Next", "Arial Black", sans-serif;
+  letter-spacing: -.055em;
+  color: #1d3831;
+}
+.supplier > svg { width: 31px; height: 28px }
+#printQuote { margin-left: auto; min-height: 32px; width: 32px; color: var(--muted); border-radius: 4px }
+.print-note, .record, .care .supplier, .care .ticket::after { display: none }
+.row, figcaption, .fileRow { display: flex; align-items: center; justify-content: space-between }
+.ticket h2 { font-size: 1.18rem }
+#badge {
+  color: #7d5310;
+  background: #fff3d4;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: .79rem;
+  font-weight: 600;
+}
+#badge.done { background: #def2e8; color: #005b46 }
+#badge.inactive { background: #edf0f2; color: var(--muted) }
+#details { margin-top: 14px; font-size: .94rem }
+#details p + p { margin-top: 2px }
+#details .extra { margin-top: 14px }
+#details .row { margin-top: 14px; border-top: 1px dashed #b5c3c0; padding-top: 10px }
+#details .total { font-size: 1.55rem; line-height: 1.25; letter-spacing: -.035em; font-weight: 650 }
+#details .row span { font-size: .9rem; font-weight: 600 }
+figure { margin: 14px 0 0 }
+.plan { display: flex; gap: 2px; height: 18px }
+.plan span {
+  flex: 1;
+  background: linear-gradient(90deg, var(--edge) var(--cut), transparent var(--cut)),
+              repeating-linear-gradient(120deg, #fff 0 3px, var(--edge) 3px 5px);
+  border: 1px solid currentColor;
+  border-radius: 2px;
+}
+figcaption { margin-top: 5px; font-size: .78rem; color: var(--muted) }
+.care { --green: #235a81; --paper: #f3f6f9; background: var(--paper); --ink: #1b344a }
+.care .ticket { border: 1px solid #cedce6; box-shadow: none; border-radius: 5px; color: var(--ink); margin-top: 10px }
+.care .record {
+  display: flex;
+  background: #ddeaf4;
+  color: #225374;
+  font-weight: 600;
+  font-size: .83rem;
+  margin: -28px -23px 18px;
+  padding: 10px 24px;
+  width: 64%;
+  border-radius: 6px 6px 0 0;
+  clip-path: polygon(0 0, 87% 0, 100% 100%, 0 100%);
+}
+.fileRow { margin-block: 18px 5px; background: #eff5f9; padding: 12px; color: #235a81; gap: 9px; font-size: .86rem; font-weight: 500 }
+.fileRow svg:last-child { margin-left: auto }
+.care .avatar { background: #deedf7; color: #24577b }
+.care #patients [aria-pressed=true] { background: #deedf7; color: #174e76 }
+.care #samples button { border-color: #b6cfdc; color: #235a81 }
+.care .attachment { color: #225374 }
+.care #log { background-color: #e8eff3 }
+.care a.attachment { background-color: #edf5f9 }
+.care .bubble.mine { background: #d6f1e7 }
+.care button.primary:hover:enabled { background: #1b4563 }
+#items { list-style: none; padding: 0; margin-top: 5px }
+li { padding: 12px 0; gap: 13px; border-bottom: 1px solid var(--line) }
+li strong { display: block; font-size: .92rem; font-weight: 600 }
+li .count { margin-left: auto; text-align: right; font-size: 1.16rem; font-weight: 600 }
+li small { display: block; font-size: .82rem; color: var(--muted); margin-top: 3px }
+.board { width: 51px; height: 44px; stroke: none; fill: initial }
+.STD { --face: #fff6df; --edge: #e8dfcb; color: #988e75 }
+.HYD { --face: #a4d5ba; --edge: #8ebfa6; color: #467f63 }
+.MINI { --face: #aad7e6; --edge: #88bed3; color: #527d91; padding-inline: 6px }
+#footnote { margin-top: 14px; line-height: 1.55 }
+#patients { gap: 0; margin-left: auto; border: 1px solid var(--line); padding: 3px; border-radius: 10px }
+#patients button { min-height: 32px; border-radius: 7px; padding-inline: 12px; font-size: .85rem }
+#patients [aria-pressed=true] { background: var(--mint); color: #005b46 }
+#samples p { font-size: .93rem; margin-bottom: 12px }
+#samples button { flex: 1; border: 1px solid #bddcd5; color: #036356 }
+.attachment { color: var(--green); font-size: .92rem; font-weight: 600 }
+a.attachment { background: #edf7f6; padding: 12px; border-radius: 8px; margin-top: 10px; text-decoration: none }
+a.attachment:hover { text-decoration: underline }
+a.attachment svg:last-child { margin-left: auto }
+.care li svg { color: var(--green); width: 22px; height: 22px }
+.care li.blocked svg { color: #80530e }
+
+@media (max-width: 880px) {
+  .wrap { width: 94% }
+  .layout { gap: 22px; grid-template-columns: minmax(0, 1fr) 300px }
+  .ticket { padding-inline: 17px }
+  .care .record { margin-inline: -18px; padding-inline: 18px; width: 75% }
+  li { gap: 8px }
+  .board { width: 43px }
+  .contact, #composer, #samples { padding: 14px }
+  #log { padding: 16px }
+  #patients button { padding-inline: 9px }
+  #reset span { display: none }
+  #reset { padding-inline: 10px }
+}
+@media (max-width: 740px) {
+  .wrap { width: min(92%, 560px) }
+  .top { grid-template-columns: 1fr auto; height: auto; padding-top: 13px; row-gap: 6px }
+  nav { grid-row: 2; grid-column: span 2; gap: 0 }
+  nav button { flex: 1; height: 46px; font-size: .88rem }
+  .brand { font-size: 1.35rem }
+  .brand img { width: 29px; height: 29px }
+  .heading { margin-block: 18px 13px; gap: 5px }
+  h1 { font-size: 1.25rem }
+  .tools { gap: 3px }
+  #play { font-size: .8rem; min-width: 0; padding-inline: 11px; gap: 6px }
+  #play svg { width: 11px }
+  #reset { padding-inline: 6px; min-width: 36px }
+  .layout { display: block }
+  .conversation { height: clamp(465px, calc(100dvh - 206px), 635px); border-radius: 15px }
+  .avatar { width: 36px; height: 36px }
+  .avatar svg { width: 21px; height: 21px }
+  .contact { gap: 9px }
+  .contact h2 { font-size: .96rem }
+  .contact p { font-size: .76rem }
+  #log { padding: 14px 12px }
+  .bubble { max-width: 94%; font-size: .92rem; padding: 9px 11px }
+  #composer, #samples { padding: 10px 12px 12px }
+  #samples button { font-size: .8rem; padding-inline: 6px }
+  #suggestions { margin-bottom: 7px; gap: 5px; flex-wrap: wrap }
+  #suggestions button { font-size: .76rem; padding-inline: 8px }
+  aside { margin-top: 19px; gap: 22px }
+  .board { width: 51px }
+}
+@media (max-width: 470px) {
+  h1 { max-width: 8em }
+  #play { font-size: .77rem; padding-inline: 8px; line-height: 1.18 }
+  .care .avatar { display: none }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes arrive { from { opacity: .35; transform: translateY(3px) } }
+  .bubble { animation: arrive .17s ease-out }
+}
+
+@media print {
+  header, .heading, .conversation, aside > section:not(.ticket), #printQuote, .ticket::after { display: none }
+  body, .layout, aside, .wrap { display: block; width: 100%; margin: 0; background: white }
+  .ticket { filter: none; box-shadow: none; border: 1px solid; max-width: 16cm; margin: 1cm auto }
+  .print-note { display: block; margin-top: 3em }
+  .plan { print-color-adjust: exact }
+}
+#message #dictate { background: transparent; padding: 0; width: 35px; color: var(--green) }
+#message #dictate:hover { background: #e6f0ee }
+#message #dictate[aria-label="Arrêter la dictée"] { color: #a4301d }

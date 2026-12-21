@@ -1,0 +1,28 @@
+[project]
+name = "predylics"
+version = "0.1.0"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "fastapi>=0.116,<1",
+  "uvicorn>=0.35,<1",
+  "httpx>=0.28,<1",
+  "pydantic-settings>=2.10,<3",
+  "sqlalchemy>=2.0.40,<2.1",
+  "psycopg[binary]>=3.2,<4",
+  "pypdf>=6.1,<7",
+  "cryptography>=45",
+  "text2num>=3,<4",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.4,<10", "ruff>=0.13,<1", "pytest-cov>=6,<9", "httpx2>=2,<3"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B", "SIM"]

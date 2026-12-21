@@ -1,0 +1,13 @@
+*
+!pyproject.toml
+!uv.lock
+!app/
+!app/**
+!fixtures/
+!fixtures/bilan-P01.pdf
+!fixtures/bilan-P02.pdf
+!fixtures/ordonnance-P01.pdf
+!fixtures/ordonnance-P02.pdf
+!config/
+!config/clinic.example.json
+**/__pycache__

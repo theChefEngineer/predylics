@@ -1,0 +1,17 @@
+{
+  "phone_number_id": "demo-clinic",
+  "patients": {
+    "33600000001": {
+      "patient_id": "P01",
+      "authorization_id": "624ffd0f-614d-46dc-ad8c-a2ece95b8e0e",
+      "prescription": "../fixtures/ordonnance-P01.pdf",
+      "sha256": "3c92063c67e639125d4aec95f46cac02a2a81180f96dc874c8da901b2d9f48e2"
+    },
+    "33600000002": {
+      "patient_id": "P02",
+      "authorization_id": "1c482616-1290-47e6-b36f-60b396195540",
+      "prescription": "../fixtures/ordonnance-P02.pdf",
+      "sha256": "11f4eb628b262afb59de1356ea1a36392d8f12fca70b53855f6f12228cba1769"
+    }
+  }
+}

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Relais • Simulateur WhatsApp</title>
+  <link rel="icon" href="/static/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="helmet" viewBox="0 0 24 24"><path d="M3 16v-1a9 9 0 0 1 6-8.5M21 16v-1a9 9 0 0 0-6-8.5M10 13l-1-8a11 11 0 0 1 6 0l-1 8"/><rect x="1.5" y="16" width="21" height="3.5" rx="1.5"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></symbol>
+    <symbol id="reset-icon" viewBox="0 0 24 24"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 1 7"/></symbol>
+    <symbol id="play-icon" viewBox="0 0 24 24"><path d="M6 4.5a1 1 0 0 1 1.5-.9l12 7.5a1 1 0 0 1 0 1.8l-12 7.5A1 1 0 0 1 6 19.5Z" fill="currentColor"/></symbol>
+    <symbol id="mic" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="13" rx="4"/><path d="M5 11a7 7 0 1 0 14 0m-7 7v4m-3 0h6"/></symbol>
+    <symbol id="stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></symbol>
+    <symbol id="send" viewBox="0 0 24 24"><path d="m3 3 18 9-18 9 2-9zM5 12h16"/></symbol>
+    <symbol id="pdf" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7l-5-5v5h5M9 12h6M9 16h4"/></symbol>
+    <symbol id="laptop" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="12" rx="2"/><path d="M2 20h20"/></symbol>
+    <symbol id="print" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></symbol>
+    <symbol id="supplier" viewBox="0 0 42 32"><path fill="currentColor" stroke="none" d="M0 29 16 2h10L10 29zm14 0L30 2l12 27H30l-2-7-4 7z"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M4 5q5-1 8-3 3 2 8 3v6q0 7-8 11-8-4-8-11zM8.5 12l2.5 2.5 4.5-5"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V8a5 5 0 1 1 10 0v2m-5 4v3"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M10 5H5v14h14v-5M10 14 21 3m-8 0h8v8"/></symbol>
+    <symbol id="board" viewBox="0 0 56 48">
+      <path d="m2 32 19 10 34-16-20-10Z" fill="#173c36" opacity=".12"/>
+      <g stroke="currentColor" stroke-width=".8" stroke-linejoin="round">
+        <path d="m2 19 33-15 19 10v11L21 40 2 30Z" fill="var(--edge)"/>
+        <path d="m2 19 19 10 33-15-19-10Z" fill="var(--face)"/>
+        <path d="m21 29 33-15v11L21 40Z" fill="currentColor" opacity=".55"/>
+        <path d="m2 23 19 10 33-15M2 26.5l19 10 33-15m-33 7.5v11" fill="none"/>
+      </g>
+      <path d="m5 19 30-13 15 8" stroke="white" opacity=".7" fill="none"/>
+    </symbol>
+  </svg>
+
+  <header>
+    <div class="top wrap">
+      <div class="brand"><img src="/static/mark.svg" alt="" width="34" height="34">Relais</div>
+      <nav aria-label="Simulations">
+        <button data-channel="sales" aria-pressed="true"><svg aria-hidden="true"><use href="#helmet"/></svg>Chantier</button>
+        <button data-channel="care" aria-pressed="false"><svg aria-hidden="true"><use href="#cross"/></svg>Cabinet médical</button>
+      </nav>
+      <span class="mode"><svg aria-hidden="true"><use href="#laptop"/></svg>Simulation locale</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="heading">
+      <h1 id="title">Commandes de chantier</h1>
+      <div class="tools">
+        <button id="reset" aria-label="Réinitialiser la simulation" title="Réinitialiser la simulation">
+          <svg aria-hidden="true"><use href="#reset-icon"/></svg><span>Réinitialiser</span>
+        </button>
+        <button id="play" class="primary"><svg aria-hidden="true"><use href="#play-icon"/></svg><span>Jouer le scénario</span></button>
+      </div>
+    </div>
+    <div class="layout">
+      <section class="conversation" aria-label="Conversation WhatsApp simulée">
+        <div class="contact">
+          <div class="avatar"><svg aria-hidden="true"><use href="#helmet"/></svg></div>
+          <div><h2 id="name">PIOLET</h2><p id="subtitle">Vente de matériaux sur WhatsApp</p></div>
+          <div id="patients" role="group" aria-label="Choisir le patient" hidden>
+            <button data-patient="P01" aria-pressed="true">P01</button>
+            <button data-patient="P02" aria-pressed="false">P02</button>
+          </div>
+        </div>
+        <div id="log" role="log" aria-label="Messages" tabindex="0"></div>
+        <div id="error" role="alert" hidden></div>
+        <div id="composer">
+          <div id="suggestions" role="group" aria-label="Envoyer une suggestion"></div>
+          <form id="message">
+            <input id="text" aria-label="Votre message à Piolet" placeholder="Écrivez votre message…" maxlength="480" autocomplete="off" required>
+            <button type="button" id="dictate" aria-label="Dicter un message" title="Dicter un message en local" hidden><svg aria-hidden="true"><use href="#mic"/></svg></button>
+            <button type="submit" class="primary" aria-label="Envoyer le message" disabled><svg aria-hidden="true"><use href="#send"/></svg></button>
+          </form>
+        </div>
+        <div id="samples" hidden>
+          <p>Envoyer un bilan fictif en tant que <strong id="sender">P01</strong></p>
+          <div>
+            <button data-sample="P01"><svg aria-hidden="true"><use href="#pdf"/></svg>bilan-P01.pdf</button>
+            <button data-sample="P02"><svg aria-hidden="true"><use href="#pdf"/></svg>bilan-P02.pdf</button>
+          </div>
+        </div>
+      </section>
+      <aside aria-label="Suivi de la simulation">
+        <section class="ticket" aria-live="polite">
+          <div class="supplier">
+            <svg aria-hidden="true"><use href="#supplier"/></svg>PIOLET
+            <button id="printQuote" title="Imprimer le devis" aria-label="Imprimer le devis"><svg aria-hidden="true"><use href="#print"/></svg></button>
+          </div>
+          <div class="record"><svg aria-hidden="true"><use href="#cross"/></svg>Dossier fictif</div>
+          <div class="row"><h2 id="ticketTitle">Devis</h2><span id="badge" hidden></span></div>
+          <div id="details"></div>
+          <small class="print-note">Simulation locale · Document sans valeur commerciale</small>
+        </section>
+        <section>
+          <h2 id="panelTitle">Stock disponible</h2>
+          <ul id="items"></ul>
+          <p id="footnote"></p>
+        </section>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
