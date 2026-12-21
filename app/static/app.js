@@ -254,7 +254,7 @@ async function submit(...turns) {
     }
     return true;
   } catch {
-    $("#error").textContent = "Réponse indisponible. Vérifiez le serveur local puis réinitialisez la simulation.";
+    $("#error").textContent = "Le serveur ne répond pas. Patientez quelques instants, puis réinitialisez la simulation.";
     $("#error").hidden = false;
     return false;
   } finally {
