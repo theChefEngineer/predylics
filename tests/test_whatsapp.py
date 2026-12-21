@@ -109,7 +109,7 @@ class Sandbox:
 
 
 @pytest.fixture
-def bot(tmp_path, monkeypatch, queue_url):
+def bot(tmp_path, monkeypatch, queue_url, request):
     for key in list(os.environ):
         if key.lower() in Settings.model_fields:
             monkeypatch.delenv(key)
@@ -124,6 +124,7 @@ def bot(tmp_path, monkeypatch, queue_url):
         mode="whatsapp",
         database_url=queue_url,
         wa_sales_phone_id=SHOP,
+        wa_test_recipient=getattr(request, "param", None),
         clinic_config=clinic,
         wa_verify_token="test-token",
         wa_app_secret="fake-signature",
@@ -152,6 +153,27 @@ def test_challenge_and_signed_webhook_filtering(bot):
     bot.receive(inbound("1"), phone="999")
     bot.receive(inbound("2", sender="invalid"), {}, {"type": "text"})
     assert bot.drain() == []
+    assert not bot.requests
+
+
+@pytest.mark.parametrize("bot", [SENDER], indirect=True)
+def test_only_configured_test_contact_is_queued_and_answered(bot):
+    assert SENDER not in repr(bot.dispatcher.ai.settings)
+    other = "33600000002"
+    bot.receive(inbound("1", media="11", sender=other), inbound("2", "5 HYD"))
+    bot.receive(inbound("3", media="13", sender=other), phone=CLINIC)
+    assert len(bot.rows()) == 1
+    assert bot.drain() == ["quote_created"]
+    assert len(bot.requests) == 1
+    assert bot.sent[0]["to"] == SENDER
+
+
+def test_restricted_contact_is_rechecked_before_processing_and_sending(bot):
+    bot.receive(inbound("1"), inbound("2", media="11"))
+    assert bot.dispatcher.step()
+    assert [row.stage for row in bot.rows()] == ["ready", "pending"]
+    bot.dispatcher.test_recipient = "33600000002"
+    assert bot.drain(expected="review") == ["catalog", None]
     assert not bot.requests
 
 

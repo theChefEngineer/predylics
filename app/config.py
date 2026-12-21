@@ -19,6 +19,7 @@ class Settings(BaseSettings):
     mode: Literal["demo", "whatsapp"] = "demo"
     database_url: SecretStr = SecretStr("sqlite:///predylics.sqlite")
     wa_sales_phone_id: str | None = Field(default=None, pattern=r"^[0-9]{1,32}$")
+    wa_test_recipient: str | None = Field(default=None, pattern=r"^[1-9][0-9]{6,14}$", repr=False)
     clinic_config: Path | None = None
     wa_access_token: SecretStr | None = None
     wa_verify_token: SecretStr | None = None

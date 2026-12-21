@@ -1,11 +1,26 @@
 # Tester sur un numéro WhatsApp
 
-Ce guide décrit la mise en service proposée. Les échanges avec Meta et OpenAI ont été testés avec des réponses simulées. La transcription locale a été exécutée avec de l’audio synthétique. Le test de bout en bout sur un numéro Meta reste à réaliser.
+## Résultats sur WhatsApp
+
+Le numéro de test de Meta a été relié à PIOLET via un tunnel HTTPS temporaire. Seul le champ `messages` était actif. Meta a vérifié l’URL de rappel. Le serveur a vérifié la signature de la notification envoyée depuis le tableau de bord. Un seul contact était autorisé. Le cabinet et les appels OpenAI étaient désactivés.
+
+| Étape essayée dans le même fil | Résultat observé |
+| --- | --- |
+| Demande de 7 m² de plaques standard | Le téléphone a reçu le devis 1 de 27,60 €. Trois plaques couvrent 9 m². Les 40 plaques standard restent disponibles. |
+| Correction vers cinq plaques hydrofuges grand format | Le devis 2 de 74,00 € remplace le devis 1. Les 12 plaques HYD sont encore disponibles. |
+| Demande de confirmation supplémentaire | La réservation reste en attente. Le stock ne change pas. |
+| Validation du devis 2 | Le client a reçu la confirmation sur son téléphone. Une seule réservation de cinq plaques HYD ramène le stock à 7. Les stocks STD et MINI restent à 40 et 20. |
+
+Le simulateur du cabinet et les tests automatisés utilisent les PDF fictifs du dossier `fixtures/`. La remise d’une ordonnance sur WhatsApp reste à valider séparément. La transcription locale a été testée avec des notes vocales synthétiques.
+
+## Reproduire la démonstration
+
+Les étapes suivantes décrivent la configuration à reproduire avec vos propres identifiants. Le tunnel de test et le jeton temporaire sont à renouveler pour une nouvelle session.
 
 ## 1. Obtenir un numéro de test
 
 1. Depuis le [tableau de bord Meta](https://developers.facebook.com/apps/), créer une application et sélectionner **Connect with customers through WhatsApp**.
-2. Dans **Quickstart**, ouvrir **Start using the API** puis **API Setup**. Ajouter le téléphone de démonstration aux destinataires autorisés et effectuer la vérification demandée par Meta.
+2. Ouvrir les tests de l’API dans le cas d’utilisation WhatsApp. Choisir uniquement le compte de messagerie de test lors de l’autorisation. Ajouter le téléphone de démonstration aux destinataires autorisés et effectuer la vérification demandée par Meta.
 3. Relever le **Phone number ID** du numéro émetteur de test, son jeton d’accès et l’App Secret de l’application. L’identifiant du numéro est différent du numéro de téléphone affiché et de l’identifiant du compte WhatsApp Business.
 
 Le [guide officiel de démarrage](https://developers.facebook.com/documentation/business-messaging/whatsapp/get-started) détaille les prérequis, la création du compte et les premiers échanges.
@@ -22,6 +37,7 @@ Depuis la racine, `.venv/bin/python -m app.setup` crée un fichier `.env` privé
 | `WA_VERIFY_TOKEN` | Valeur générée localement à recopier dans le formulaire de vérification du webhook |
 | `WA_GRAPH_VERSION` | `v25.0` par défaut, [versions de Graph API](https://developers.facebook.com/docs/graph-api/changelog/versions) |
 | `WA_SALES_PHONE_ID` | Identifiant du numéro PIOLET, vide pendant un test du cabinet seul |
+| `WA_TEST_RECIPIENT` | Pour un essai privé, renseigner l’identifiant WhatsApp exact du seul contact autorisé (chiffres, indicatif inclus, sans +). Les autres messages sont ignorés dès la réception. Le contrôle est répété avant traitement et envoi. Une valeur vide désactive cette restriction. |
 | `CLINIC_CONFIG` | `config/clinic.json` pour activer le cabinet, vide pour tester PIOLET seul |
 | `DATABASE_URL` | `sqlite:///predylics.sqlite` en local ou URL PostgreSQL persistante avec le pilote `postgresql+psycopg` |
 
@@ -53,11 +69,11 @@ Démarrer un seul processus avec la commande du [README](../README.md). Pour con
 MODE=whatsapp .venv/bin/uvicorn app.main:create_app --factory --host 127.0.0.1 --port 8790 --no-access-log
 ```
 
-1. Rendre uniquement le service WhatsApp accessible via une URL HTTPS stable ou un tunnel de test approuvé. Vérifier que `/health` renvoie `"mode":"whatsapp"`. Ne pas exposer le simulateur.
-2. Dans Meta, indiquer l’URL HTTPS suivie de `/webhook` et la valeur de `WA_VERIFY_TOKEN`. Activer le champ `messages` pour le compte WhatsApp Business. Le serveur valide [la signature Meta](https://developers.facebook.com/docs/graph-api/webhooks/getting-started/) sur les notifications POST.
+1. Rendre uniquement le service WhatsApp accessible via une URL HTTPS stable ou un tunnel de test approuvé. En local, avant de filtrer les routes publiques, vérifier que `/health` renvoie `"mode":"whatsapp"`. Ne pas exposer le simulateur.
+2. Dans le tableau de bord Meta, indiquer l’URL HTTPS suivie de `/webhook` et la valeur de `WA_VERIFY_TOKEN`. Vérifier et enregistrer. Pour cette démonstration, conserver uniquement le champ `messages`. Vérifier aussi [l’abonnement de l’application au compte de test](https://developers.facebook.com/docs/graph-api/reference/whats-app-business-account/subscribed_apps/). Utiliser `GET /{WABA_ID}/subscribed_apps`, puis `POST /{WABA_ID}/subscribed_apps` si l’application est absente, avec le jeton du compte de test. Vérifier une seconde fois avec `GET`. Le serveur valide [la signature Meta](https://developers.facebook.com/docs/graph-api/webhooks/getting-started/) sur les notifications POST.
 3. Depuis le téléphone autorisé, tester les trois messages du chantier, dont une note vocale. Essayer de confirmer le devis 1 après la correction. Vérifier le refus puis confirmer le devis 2. Envoyer « Catalogue » pour contrôler le stock.
 4. Dans la conversation du cabinet, envoyer les PDF comme documents. Pour P01, essayer le bilan P02, puis deux fois le bilan P01. Vérifier la réception d’un seul document correspondant à P01. Refaire le test avec l’autre expéditeur.
-5. Contrôler la réception effective sur le téléphone. Consigner le résultat de la recette avant remise. Les horodatages et identifiants des tests doivent rester privés.
+5. Contrôler la réception effective sur le téléphone. Consigner le résultat de la recette avant remise. Les horodatages et identifiants des tests doivent rester privés. À la fin de la session, retirer l’URL de rappel temporaire dans Meta avant de fermer le tunnel.
 
 ## En cas d’incident
 

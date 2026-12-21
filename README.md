@@ -2,7 +2,7 @@
 
 Deux parcours WhatsApp en français. PIOLET transforme une demande de matériaux en réservation. Le cabinet transmet au bon destinataire une ordonnance déjà préparée et autorisée. Les deux utilisent le même point d’entrée WhatsApp et des règles métier distinctes.
 
-**État de la livraison** — Le simulateur fonctionne hors ligne avec les quatre PDF fictifs fournis. Les tests de transport utilisent des réponses simulées de Meta et d’OpenAI. Le parcours sur un numéro WhatsApp réel reste à valider avec les identifiants Meta.
+**État de la livraison** — Le parcours PIOLET a été vérifié sur WhatsApp avec un numéro de test Meta. Dans le même fil, le client a reçu deux devis, puis la confirmation de sa commande de 74,00 €. Le simulateur permet de rejouer les deux exercices hors ligne. Le cabinet a été vérifié avec les quatre PDF fictifs en simulation. [Résultats et protocole de test](docs/whatsapp.md).
 
 ## Essayer les deux parcours
 
@@ -63,7 +63,7 @@ Le cabinet accepte uniquement le format des PDF fictifs de l’exercice, sur une
 
 ## Vérifications effectuées
 
-Les commandes de démarrage ci-dessus, le formatage, les tests et la construction du conteneur ont été vérifiés en local. Avec PostgreSQL 18 et SQLite, 84 tests sont passés et la couverture des instructions Python a atteint 97,9 %. La suite ordinaire utilise SQLite. Pour inclure les cas PostgreSQL, fournir `TEST_POSTGRES_URL` vers une base **jetable** au format `postgresql+psycopg://...` avant de lancer pytest. Les tests créent des schémas temporaires.
+Les commandes de démarrage ci-dessus, le formatage, les tests et la construction du conteneur ont été vérifiés en local. Avec PostgreSQL 18 et SQLite, 133 tests sont passés et la couverture des instructions Python a atteint 97,9 %. La suite ordinaire utilise SQLite. Pour inclure les cas PostgreSQL, fournir `TEST_POSTGRES_URL` vers une base **jetable** au format `postgresql+psycopg://...` avant de lancer pytest. Les tests créent des schémas temporaires.
 
 ```sh
 .venv/bin/ruff check

@@ -58,16 +58,22 @@ class Dispatcher:
         self.wa = WhatsApp(settings, client)
         self.ai = Intelligence(settings, client)
         self.sales_phone = settings.wa_sales_phone_id
+        self.test_recipient = settings.wa_test_recipient
         self.clinic = settings.clinic_config
         self.clinic_phone = care.phone_number_id(self.clinic) if self.clinic else None
         self.numbers = {v for v in (self.sales_phone, self.clinic_phone) if v}
         self.key = settings.queue_key.get_secret_value().encode()
         self.cipher = Fernet(self.key)
 
+    def _allowed(self, contact: str) -> bool:
+        return self.test_recipient is None or contact == self.test_recipient
+
     def enqueue(self, batch: Iterable[Message]) -> None:
         insert = pg_insert if self.engine.dialect.name == "postgresql" else sqlite_insert
         with transaction(self.engine, "inbox") as conn:
             for msg in batch:
+                if not self._allowed(msg.sender):
+                    continue
                 receipt = hashlib.sha256(f"{msg.phone}:{msg.id}".encode()).hexdigest()
                 stmt = insert(jobs).values(
                     receipt=receipt,
@@ -172,6 +178,8 @@ class Dispatcher:
             payload = json.loads(self.cipher.decrypt(row.body, ttl=3600))
             if payload["phone"] != (self.clinic_phone if row.clinic else self.sales_phone):
                 raise ValueError("Service reassigned")
+            if not self._allowed(payload["sender" if row.stage == "pending" else "to"]):
+                raise ValueError("Contact outside test scope")
             if row.stage == "pending":
                 self._prepare(row, Message.model_validate(payload))
             else:
