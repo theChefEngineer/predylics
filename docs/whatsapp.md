@@ -2,6 +2,8 @@
 
 ## Résultats sur WhatsApp
 
+### Chantier PIOLET
+
 Le numéro de test de Meta a été relié à PIOLET via un tunnel HTTPS temporaire. Seul le champ `messages` était actif. Meta a vérifié l’URL de rappel. Le serveur a vérifié la signature de la notification envoyée depuis le tableau de bord. Un seul contact était autorisé. Le cabinet et les appels OpenAI étaient désactivés.
 
 | Étape essayée dans le même fil | Résultat observé |
@@ -11,7 +13,19 @@ Le numéro de test de Meta a été relié à PIOLET via un tunnel HTTPS temporai
 | Demande de confirmation supplémentaire | La réservation reste en attente. Le stock ne change pas. |
 | Validation du devis 2 | Le client a reçu la confirmation sur son téléphone. Une seule réservation de cinq plaques HYD ramène le stock à 7. Les stocks STD et MINI restent à 40 et 20. |
 
-Le simulateur du cabinet et les tests automatisés utilisent les PDF fictifs du dossier `fixtures/`. La remise d’une ordonnance sur WhatsApp reste à valider séparément. La transcription locale a été testée avec des notes vocales synthétiques.
+La transcription locale a aussi été testée avec des notes vocales synthétiques.
+
+### Cabinet médical
+
+Le même numéro de test a ensuite servi au cabinet. Tous les messages de PIOLET avaient été traités avant le changement de parcours. Le cabinet utilisait une base distincte et un seul expéditeur associé au dossier fictif P01. Seuls les PDF de l’exercice ont été utilisés.
+
+| Document reçu dans le fil WhatsApp | Résultat observé |
+| --- | --- |
+| `bilan-P02.pdf` | Le cabinet a refusé le bilan sans transmettre de PDF ni indiquer l’identité attendue. |
+| `bilan-P01.pdf` | Le téléphone a reçu `ordonnance.pdf`. Le serveur a vérifié le fichier autorisé pour P01 avant son envoi. |
+| `bilan-P01.pdf` envoyé une seconde fois | Le cabinet a indiqué que la demande était déjà prise en compte. Aucun second PDF n’a été envoyé. |
+
+Une seule autorisation a été consommée. La base du cabinet n’a enregistré aucun devis et le stock de PIOLET est resté inchangé. Le parcours positif pour P02 a été testé en simulation. Cette démonstration utilise exclusivement des données fictives.
 
 ## Reproduire la démonstration
 
@@ -41,7 +55,7 @@ Depuis la racine, `.venv/bin/python -m app.setup` crée un fichier `.env` privé
 | `CLINIC_CONFIG` | `config/clinic.json` pour activer le cabinet, vide pour tester PIOLET seul |
 | `DATABASE_URL` | `sqlite:///predylics.sqlite` en local ou URL PostgreSQL persistante avec le pilote `postgresql+psycopg` |
 
-**Avec un seul numéro**, tester PIOLET en premier. Vider la file avant de changer de parcours. Effacer la valeur de `WA_SALES_PHONE_ID`, mettre le même identifiant dans le fichier du cabinet, renseigner `CLINIC_CONFIG` puis redémarrer. Avec deux numéros, activer les deux parcours simultanément. Le démarrage refuse un identifiant partagé afin d’éviter qu’un message du cabinet soit traité comme une commande.
+**Avec un seul numéro**, tester PIOLET en premier. Vérifier que la file ne contient plus de traitement en attente avant de changer de parcours. Conserver les enregistrements pour le dédoublonnage. Effacer la valeur de `WA_SALES_PHONE_ID`, mettre le même identifiant dans le fichier du cabinet, renseigner `CLINIC_CONFIG` puis redémarrer. Avec deux numéros, activer les deux parcours simultanément. Le démarrage refuse un identifiant partagé afin d’éviter qu’un message du cabinet soit traité comme une commande.
 
 ### Voix et demandes inhabituelles
 
@@ -72,7 +86,7 @@ MODE=whatsapp .venv/bin/uvicorn app.main:create_app --factory --host 127.0.0.1 -
 1. Rendre uniquement le service WhatsApp accessible via une URL HTTPS stable ou un tunnel de test approuvé. En local, avant de filtrer les routes publiques, vérifier que `/health` renvoie `"mode":"whatsapp"`. Ne pas exposer le simulateur.
 2. Dans le tableau de bord Meta, indiquer l’URL HTTPS suivie de `/webhook` et la valeur de `WA_VERIFY_TOKEN`. Vérifier et enregistrer. Pour cette démonstration, conserver uniquement le champ `messages`. Vérifier aussi [l’abonnement de l’application au compte de test](https://developers.facebook.com/docs/graph-api/reference/whats-app-business-account/subscribed_apps/). Utiliser `GET /{WABA_ID}/subscribed_apps`, puis `POST /{WABA_ID}/subscribed_apps` si l’application est absente, avec le jeton du compte de test. Vérifier une seconde fois avec `GET`. Le serveur valide [la signature Meta](https://developers.facebook.com/docs/graph-api/webhooks/getting-started/) sur les notifications POST.
 3. Depuis le téléphone autorisé, tester les trois messages du chantier, dont une note vocale. Essayer de confirmer le devis 1 après la correction. Vérifier le refus puis confirmer le devis 2. Envoyer « Catalogue » pour contrôler le stock.
-4. Dans la conversation du cabinet, envoyer les PDF comme documents. Pour P01, essayer le bilan P02, puis deux fois le bilan P01. Vérifier la réception d’un seul document correspondant à P01. Refaire le test avec l’autre expéditeur.
+4. Dans la conversation du cabinet, envoyer les PDF comme documents. Pour P01, essayer le bilan P02, puis deux fois le bilan P01. Vérifier la réception d’un seul document correspondant à P01. Si un second expéditeur est configuré, refaire le test avec son propre dossier.
 5. Contrôler la réception effective sur le téléphone. Consigner le résultat de la recette avant remise. Les horodatages et identifiants des tests doivent rester privés. À la fin de la session, retirer l’URL de rappel temporaire dans Meta avant de fermer le tunnel.
 
 ## En cas d’incident

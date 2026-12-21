@@ -2,7 +2,7 @@
 
 Deux parcours WhatsApp en français. PIOLET transforme une demande de matériaux en réservation. Le cabinet transmet au bon destinataire une ordonnance déjà préparée et autorisée. Les deux utilisent le même point d’entrée WhatsApp et des règles métier distinctes.
 
-**État de la livraison** — Le parcours PIOLET a été vérifié sur WhatsApp avec un numéro de test Meta. Dans le même fil, le client a reçu deux devis, puis la confirmation de sa commande de 74,00 €. Le simulateur permet de rejouer les deux exercices hors ligne. Le cabinet a été vérifié avec les quatre PDF fictifs en simulation. [Résultats et protocole de test](docs/whatsapp.md).
+**État de la livraison** — Les deux exercices ont été testés sur WhatsApp, l’un après l’autre avec le même numéro de test Meta. PIOLET a confirmé une commande de 74,00 € après modification du devis. Le cabinet a refusé le bilan P02, envoyé une seule fois l’ordonnance fictive P01 et bloqué le doublon. Le simulateur permet de rejouer les deux parcours hors ligne. [Résultats et protocole de test](docs/whatsapp.md).
 
 ## Essayer les deux parcours
 
